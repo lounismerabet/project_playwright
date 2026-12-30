@@ -14,12 +14,8 @@ pipeline {
        
     }
 
-    stages {
-        stage('version playwright'){
-            steps{
-                sh "npx playwright --version"
-            }
-        }
+    
+        
         stages {
         stage('lancer les tests') {
             steps {
@@ -33,6 +29,12 @@ pipeline {
                 
 
           
+            }
+
+        }
+        stage('version playwright'){
+            steps{
+                sh "npx playwright --version"
             }
         }
         stage('installe les dependances'){
@@ -49,6 +51,6 @@ pipeline {
             steps{
                 echo "npx playwright test"
             }
-        }
+        
     }
 }
