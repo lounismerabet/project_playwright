@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('version playwright'){
             steps{
-                sh "npm install"
+                sh "npx playwright --version"
             }
         }
         // stage('installe les dependances'){
