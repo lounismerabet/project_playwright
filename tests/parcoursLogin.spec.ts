@@ -13,7 +13,7 @@ test.beforeEach("setup init page", async ({ page }) => {
 
 })
 
-test(" login invalid", async ({ page }) => {
+test(" login invalid",{tag: ['@Smoke', '@TNR', '@chedi']}, async ({ page }) => {
     await acc.clickConnexion()
     await cnx.saisirEmail("membrde@test.com")
     await cnx.saisirMdp("Prd123!")
