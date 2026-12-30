@@ -1,7 +1,7 @@
 pipeline {
     agent {
         docker {
-            image 'Playwright:latest'
+            image 'mcr.microsoft.com/playwright:v1.59.1-noble'
             args '-u root --entrypoint='
         }
     }
