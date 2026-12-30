@@ -7,21 +7,25 @@ pipeline {
     }
 
     stages {
-        
-        stage('installe les dependances'){
+        stage('version playwright'){
             steps{
                 sh "npm install"
             }
         }
-        stage('verifier dependeance'){
-            steps{
-                sh "node --version"
-            }
-        }
-        stage('lancer le test'){
-            steps{
-                echo "npx playwright test"
-            }
-        }
+        // stage('installe les dependances'){
+        //     steps{
+        //         sh "npm install"
+        //     }
+        // }
+        // stage('verifier dependeance'){
+        //     steps{
+        //         sh "node --version"
+        //     }
+        // }
+        // stage('lancer le test'){
+        //     steps{
+        //         echo "npx playwright test"
+        //     }
+        // }
     }
 }
