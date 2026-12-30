@@ -1,56 +1,58 @@
-pipeline {
+pipeline {    
     agent {
         docker {
-            image 'mcr.microsoft.com/playwright:v1.59.1-noble'
-            args '-u root --entrypoint='
+            image'mcr.microsoft.com/playwright:v1.66.1-noble'
+            args'-u root --entrypoint='
+            }
         }
+
+        parameters {
+
+        booleanParam(name: 'ISTAG', defaultValue: true, description: 'lancer avec tag ?')
+
+        choice(name: 'TAGS', choices: ['@inval', '@Smoke', '@tnr'], description: 'choisi un tag')
+
     }
-    parameters {
 
 
-        booleanParam(name: 'ISTAG', defaultValue: true, description: 'voulez vous lancer avec tag?')
-
-        choice(name: 'TAGS', choices: ['@inval', '@smoke', '@tnr'], description: 'choose a tag')
-       
-    }
-
-    
-        
-        stages {
-        stage('lancer les tests') {
+    stages {
+     
+     
+          stage('installer les dependances ') {
             steps {
-                script{
-                    if (params.ISTAG==true){sh " npx playwright test --grep '${params.TAGS}'"}
-                    else {sh 'npx playwright test'}
-                }
+                sh 'npm install'
+            }
+        }
 
-              
+        stage('vérifier que playwirght est installé') {
+            steps {
+                sh 'npx playwright --version'
+            }
+        }
+
+
+
+
+          stage('lancer les tests') {
+            steps {
+                sh 'npx playwright test'
+            }
+        }
+
+                stage('lancer avec des tags') {
+            steps {
+              script {
+                  if(params.ISTAG==true){
+                    sh "npx playwright test --grep '${params.TAGS}'"
+                } else {
+                    sh "npx playwright test"
                 }
+              }
                 
+            }
+        }
 
-          
-            }
 
-        }
-        stage('version playwright'){
-            steps{
-                sh "npx playwright --version"
-            }
-        }
-        stage('installe les dependances'){
-            steps{
-                sh "npm install"
-            }
-        }
-        stage('verifier dependeance'){
-            steps{
-                sh "node --version"
-            }
-        }
-        stage('lancer le test'){
-            steps{
-                echo "npx playwright test"
-            }
-        
+      
     }
 }
