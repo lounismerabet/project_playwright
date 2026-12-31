@@ -5,6 +5,11 @@ pipeline {
             args '-u root --entrypoint='
         }
     }
+    triggers{
+        // tests de nuit, du lundi au vendredi
+        cron('H 2 * * *')
+        pollscm('H/5 * * *')
+    }
 
     parameters {
         booleanParam(name: 'ISTAG', defaultValue: true, description: 'lancer avec tag ?')
