@@ -7,10 +7,10 @@ pipeline {
     }
     triggers{
         // tests de nuit, du lundi au vendredi
-        cron('* * * * *')
-        //pollSCM('* * * * *')
+       // cron('* * * * *')
+        pollSCM('* * * * *')
     }
-
+// hello
     parameters {
         booleanParam(name: 'ISTAG', defaultValue: true, description: 'lancer avec tag ?')
         booleanParam(name: 'ISNAVIGATEUR', defaultValue: true, description: 'lancer avec navigateur ?')
