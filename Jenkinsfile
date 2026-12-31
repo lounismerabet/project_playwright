@@ -7,8 +7,8 @@ pipeline {
     }
     triggers{
         // tests de nuit, du lundi au vendredi
-        cron('H 2 * * *')
-        pollscm('H/5 * * *')
+        cron('* * * * *')
+        pollscm('* * * * *')
     }
 
     parameters {
